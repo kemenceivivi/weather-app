@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CitySearchDialog } from './components/CitySearchDialog'
 import { CurrentWeather } from './components/CurrentWeather'
 import { ForecastList } from './components/ForecastList'
-import { MaxTemperatureChart } from './components/MaxTemperatureChart'
+import { LazyMaxTemperatureChart } from './components/LazyMaxTemperatureChart'
 import { APPLICANT_NAME } from './constants'
 import { useForecast } from './hooks/useForecast'
 import { useSelectedCity } from './hooks/useSelectedCity'
@@ -60,7 +60,7 @@ function App() {
         />
         <div className="flex flex-col gap-4 lg:gap-12">
           <ForecastList days={forecast.daily} />
-          <MaxTemperatureChart days={forecast.daily} />
+          <LazyMaxTemperatureChart days={forecast.daily} />
         </div>
       </>
     )
