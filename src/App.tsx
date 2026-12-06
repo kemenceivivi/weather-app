@@ -11,7 +11,7 @@ import { useWeatherSky } from './hooks/useWeatherSky'
 function App() {
   const [city, setCity] = useSelectedCity()
   const [isSearchOpen, setIsSearchOpen] = useState(city === null)
-  const { data: forecast, isPending, isError, isFetching, refetch } = useForecast(city)
+  const { data: forecast, isError, isFetching, refetch } = useForecast(city)
   const { scene, isDay } = useWeatherSky(forecast)
 
   const openSearch = () => setIsSearchOpen(true)
@@ -25,8 +25,8 @@ function App() {
         />
       )
     }
-    if (isPending) {
-      return <StatusMessage message="Előrejelzés betöltése..." />
+    if (forecast) {
+      return <WeatherOverview cityName={city.name} forecast={forecast} onCityClick={openSearch} />
     }
     if (isError) {
       return (
@@ -38,7 +38,7 @@ function App() {
         />
       )
     }
-    return <WeatherOverview cityName={city.name} forecast={forecast} onCityClick={openSearch} />
+    return <StatusMessage message="Előrejelzés betöltése..." />
   }
 
   return (
