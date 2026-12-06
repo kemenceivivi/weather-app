@@ -8,7 +8,7 @@ function mockFetchResponse(body: unknown, status = 200) {
 }
 
 const apiResponse = {
-  current: { temperature_2m: 3.6, weather_code: 3 },
+  current: { temperature_2m: 3.6, weather_code: 3, is_day: 0 },
   daily: {
     time: ['2026-12-07', '2026-12-08'],
     weather_code: [61, 0],
@@ -33,6 +33,7 @@ describe('getForecast', () => {
     expect(url.searchParams.get('latitude')).toBe('47.5')
     expect(url.searchParams.get('longitude')).toBe('19.04')
     expect(url.searchParams.get('forecast_days')).toBe('7')
+    expect(url.searchParams.get('current')?.split(',')).toContain('is_day')
   })
 
   it('maps the response to rounded current and daily values', async () => {
@@ -40,11 +41,19 @@ describe('getForecast', () => {
 
     const forecast = await getForecast(47.5, 19.04)
 
-    expect(forecast.current).toEqual({ temperature: 4, weatherCode: 3 })
+    expect(forecast.current).toEqual({ temperature: 4, weatherCode: 3, isDay: false })
     expect(forecast.daily).toEqual([
       { date: '2026-12-07', day: 'Hétfő', shortDay: 'H', weatherCode: 61, precipitation: 80, min: -1, max: 5 },
       { date: '2026-12-08', day: 'Kedd', shortDay: 'K', weatherCode: 0, precipitation: 0, min: 1, max: 7 },
     ])
+  })
+
+  it('reports daytime when is_day is 1', async () => {
+    mockFetchResponse({ ...apiResponse, current: { ...apiResponse.current, is_day: 1 } })
+
+    const forecast = await getForecast(47.5, 19.04)
+
+    expect(forecast.current.isDay).toBe(true)
   })
 
   it('throws when the request fails', async () => {

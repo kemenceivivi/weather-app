@@ -8,6 +8,7 @@ type ForecastResponse = {
   current: {
     temperature_2m: number
     weather_code: number
+    is_day: number
   }
   daily: {
     time: string[]
@@ -22,7 +23,7 @@ export async function getForecast(latitude: number, longitude: number, signal?: 
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
-    current: 'temperature_2m,weather_code',
+    current: 'temperature_2m,weather_code,is_day',
     daily: 'weather_code,temperature_2m_min,temperature_2m_max,precipitation_probability_max',
     timezone: 'auto',
     forecast_days: '7',
@@ -34,6 +35,7 @@ export async function getForecast(latitude: number, longitude: number, signal?: 
     current: {
       temperature: Math.round(current.temperature_2m),
       weatherCode: current.weather_code,
+      isDay: current.is_day === 1,
     },
     daily: daily.time.map((date, index) => ({
       date,

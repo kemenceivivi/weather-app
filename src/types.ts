@@ -11,6 +11,7 @@ export type DailyForecast = {
 export type CurrentConditions = {
   temperature: number
   weatherCode: number
+  isDay: boolean
 }
 
 export type Forecast = {

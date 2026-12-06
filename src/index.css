@@ -2,4 +2,96 @@
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 1s ease-out;
+  --animate-glow: glow 8s ease-in-out infinite alternate;
+  --animate-drift: drift 50s ease-in-out infinite alternate;
+  --animate-float: float 80s ease-in-out infinite alternate;
+  --animate-rain: rain 0.8s linear infinite;
+  --animate-snow: snow 12s linear infinite;
+  --animate-flash: flash 9s linear infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite alternate;
+
+  @keyframes twinkle {
+    from {
+      opacity: 0.25;
+    }
+    to {
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes glow {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateX(-8%);
+    }
+    to {
+      transform: translateX(8%);
+    }
+  }
+
+  @keyframes float {
+    from {
+      transform: translateX(-5vw);
+    }
+    to {
+      transform: translateX(5vw);
+    }
+  }
+
+  @keyframes rain {
+    from {
+      transform: translate3d(0, -20vh, 0) rotate(10deg);
+    }
+    to {
+      transform: translate3d(-25vh, 120vh, 0) rotate(10deg);
+    }
+  }
+
+  @keyframes snow {
+    0% {
+      transform: translate3d(0, -5vh, 0);
+    }
+    50% {
+      transform: translate3d(4vw, 50vh, 0);
+    }
+    100% {
+      transform: translate3d(0, 105vh, 0);
+    }
+  }
+
+  @keyframes flash {
+    0%,
+    90%,
+    100% {
+      opacity: 0;
+    }
+    91% {
+      opacity: 0.3;
+    }
+    92% {
+      opacity: 0;
+    }
+    93.5% {
+      opacity: 0.18;
+    }
+    95% {
+      opacity: 0;
+    }
+  }
 }

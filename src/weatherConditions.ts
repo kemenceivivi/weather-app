@@ -4,51 +4,64 @@ import {
   CloudFog,
   CloudHail,
   CloudLightning,
+  CloudMoon,
   CloudRain,
   CloudSnow,
   CloudSun,
+  Moon,
   Sun,
   type LucideIcon,
 } from 'lucide-react'
 
-type WeatherCondition = {
+export type WeatherScene = 'clear' | 'partlyCloudy' | 'cloudy' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm'
+
+export type WeatherCondition = {
   label: string
   icon: LucideIcon
+  scene: WeatherScene
 }
 
 const WEATHER_CONDITIONS: Record<number, WeatherCondition> = {
-  0: { label: 'Tiszta idő', icon: Sun },
-  1: { label: 'Többnyire derült', icon: CloudSun },
-  2: { label: 'Részben felhős', icon: CloudSun },
-  3: { label: 'Borult', icon: Cloud },
-  45: { label: 'Köd', icon: CloudFog },
-  48: { label: 'Zúzmarás köd', icon: CloudFog },
-  51: { label: 'Gyenge szitálás', icon: CloudDrizzle },
-  53: { label: 'Szitálás', icon: CloudDrizzle },
-  55: { label: 'Erős szitálás', icon: CloudDrizzle },
-  56: { label: 'Gyenge ónos szitálás', icon: CloudDrizzle },
-  57: { label: 'Ónos szitálás', icon: CloudDrizzle },
-  61: { label: 'Gyenge eső', icon: CloudRain },
-  63: { label: 'Eső', icon: CloudRain },
-  65: { label: 'Erős eső', icon: CloudRain },
-  66: { label: 'Gyenge ónos eső', icon: CloudRain },
-  67: { label: 'Ónos eső', icon: CloudRain },
-  71: { label: 'Gyenge havazás', icon: CloudSnow },
-  73: { label: 'Havazás', icon: CloudSnow },
-  75: { label: 'Erős havazás', icon: CloudSnow },
-  77: { label: 'Hószemcsék', icon: CloudSnow },
-  80: { label: 'Gyenge zápor', icon: CloudRain },
-  81: { label: 'Zápor', icon: CloudRain },
-  82: { label: 'Heves zápor', icon: CloudRain },
-  85: { label: 'Gyenge hózápor', icon: CloudSnow },
-  86: { label: 'Hózápor', icon: CloudSnow },
-  95: { label: 'Zivatar', icon: CloudLightning },
-  96: { label: 'Zivatar gyenge jégesővel', icon: CloudHail },
-  99: { label: 'Zivatar jégesővel', icon: CloudHail },
+  0: { label: 'Tiszta idő', icon: Sun, scene: 'clear' },
+  1: { label: 'Többnyire derült', icon: CloudSun, scene: 'partlyCloudy' },
+  2: { label: 'Részben felhős', icon: CloudSun, scene: 'partlyCloudy' },
+  3: { label: 'Borult', icon: Cloud, scene: 'cloudy' },
+  45: { label: 'Köd', icon: CloudFog, scene: 'fog' },
+  48: { label: 'Zúzmarás köd', icon: CloudFog, scene: 'fog' },
+  51: { label: 'Gyenge szitálás', icon: CloudDrizzle, scene: 'drizzle' },
+  53: { label: 'Szitálás', icon: CloudDrizzle, scene: 'drizzle' },
+  55: { label: 'Erős szitálás', icon: CloudDrizzle, scene: 'drizzle' },
+  56: { label: 'Gyenge ónos szitálás', icon: CloudDrizzle, scene: 'drizzle' },
+  57: { label: 'Ónos szitálás', icon: CloudDrizzle, scene: 'drizzle' },
+  61: { label: 'Gyenge eső', icon: CloudRain, scene: 'rain' },
+  63: { label: 'Eső', icon: CloudRain, scene: 'rain' },
+  65: { label: 'Erős eső', icon: CloudRain, scene: 'rain' },
+  66: { label: 'Gyenge ónos eső', icon: CloudRain, scene: 'rain' },
+  67: { label: 'Ónos eső', icon: CloudRain, scene: 'rain' },
+  71: { label: 'Gyenge havazás', icon: CloudSnow, scene: 'snow' },
+  73: { label: 'Havazás', icon: CloudSnow, scene: 'snow' },
+  75: { label: 'Erős havazás', icon: CloudSnow, scene: 'snow' },
+  77: { label: 'Hószemcsék', icon: CloudSnow, scene: 'snow' },
+  80: { label: 'Gyenge zápor', icon: CloudRain, scene: 'rain' },
+  81: { label: 'Zápor', icon: CloudRain, scene: 'rain' },
+  82: { label: 'Heves zápor', icon: CloudRain, scene: 'rain' },
+  85: { label: 'Gyenge hózápor', icon: CloudSnow, scene: 'snow' },
+  86: { label: 'Hózápor', icon: CloudSnow, scene: 'snow' },
+  95: { label: 'Zivatar', icon: CloudLightning, scene: 'storm' },
+  96: { label: 'Zivatar gyenge jégesővel', icon: CloudHail, scene: 'storm' },
+  99: { label: 'Zivatar jégesővel', icon: CloudHail, scene: 'storm' },
 }
 
-const UNKNOWN_CONDITION: WeatherCondition = { label: 'Ismeretlen', icon: Cloud }
+const UNKNOWN_CONDITION: WeatherCondition = { label: 'Ismeretlen', icon: Cloud, scene: 'cloudy' }
 
-export function getWeatherCondition(code: number): WeatherCondition {
-  return WEATHER_CONDITIONS[code] ?? UNKNOWN_CONDITION
+const NIGHT_ICONS = new Map<LucideIcon, LucideIcon>([
+  [Sun, Moon],
+  [CloudSun, CloudMoon],
+])
+
+export function getWeatherCondition(code: number, isDay = true): WeatherCondition {
+  const condition = WEATHER_CONDITIONS[code] ?? UNKNOWN_CONDITION
+  if (isDay) return condition
+
+  return { ...condition, icon: NIGHT_ICONS.get(condition.icon) ?? condition.icon }
 }
