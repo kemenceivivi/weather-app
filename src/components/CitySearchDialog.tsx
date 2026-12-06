@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { MapPin, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useCitySearch } from '../hooks/useCitySearch'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
@@ -38,32 +38,40 @@ export function CitySearchDialog({ open, onClose, onSelect }: CitySearchDialogPr
     handleClose()
   }
 
+  function clearQuery() {
+    setQuery('')
+    inputRef.current?.focus()
+  }
+
   function renderResults() {
     if (!isEnabled) {
-      return <p className="px-3 py-2 text-sm text-slate-500">Írj be legalább 2 karaktert.</p>
+      return <p className="px-3 py-2 text-sm text-white/70">Írj be legalább 2 karaktert.</p>
     }
     if (isError) {
-      return <p className="px-3 py-2 text-sm text-red-600">Nem sikerült a keresés. Próbáld újra!</p>
+      return <p className="px-3 py-2 text-sm text-red-200">Nem sikerült a keresés. Próbáld újra!</p>
     }
     if (!cities) {
-      return <p className="px-3 py-2 text-sm text-slate-500">Keresés...</p>
+      return <p className="px-3 py-2 text-sm text-white/70">Keresés...</p>
     }
     if (cities.length === 0) {
-      return <p className="px-3 py-2 text-sm text-slate-500">Nincs találat.</p>
+      return <p className="px-3 py-2 text-sm text-white/70">Nincs találat.</p>
     }
 
     return (
-      <ul className={`divide-y divide-slate-100 ${isFetching ? 'opacity-60' : ''}`}>
+      <ul className={`flex flex-col gap-1 transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
         {cities.map((city) => (
           <li key={city.id}>
             <button
               type="button"
               onClick={() => handleSelect(city)}
-              className="w-full cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-sky-50"
+              className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left outline-none hover:bg-white/10 focus-visible:bg-white/15 focus-visible:ring-1 focus-visible:ring-white/40"
             >
-              <span className="block">{city.name}</span>
-              <span className="block text-sm text-slate-500">
-                {[city.region, city.country].filter(Boolean).join(', ')}
+              <MapPin className="size-4 shrink-0 text-white/60" aria-hidden />
+              <span>
+                <span className="block">{city.name}</span>
+                <span className="block text-sm text-white/65">
+                  {[city.region, city.country].filter(Boolean).join(', ')}
+                </span>
               </span>
             </button>
           </li>
@@ -77,7 +85,7 @@ export function CitySearchDialog({ open, onClose, onSelect }: CitySearchDialogPr
       ref={dialogRef}
       onClose={handleClose}
       onClick={(event) => event.target === event.currentTarget && handleClose()}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white text-slate-800 shadow-xl backdrop:bg-slate-900/40"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-white/20 bg-slate-900/55 text-white shadow-2xl shadow-black/30 backdrop-blur-2xl backdrop:bg-slate-950/40 backdrop:backdrop-blur-sm open:animate-dialog-in motion-reduce:open:animate-none"
     >
       <div className="p-6">
         <div className="flex items-center justify-between">
@@ -86,22 +94,38 @@ export function CitySearchDialog({ open, onClose, onSelect }: CitySearchDialogPr
             type="button"
             onClick={handleClose}
             aria-label="Bezárás"
-            className="cursor-pointer rounded-full p-1 text-slate-500 hover:bg-slate-100"
+            className="cursor-pointer rounded-full p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white/60"
           >
             <X className="size-5" />
           </button>
         </div>
 
-        <input
-          ref={inputRef}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Város keresése..."
-          className="mt-4 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
-        />
+        <div className="relative mt-4">
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/60" aria-hidden />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Város keresése..."
+            aria-label="Város keresése"
+            className="w-full rounded-xl border border-white/25 bg-white/10 py-2.5 pr-10 pl-10 text-white outline-none placeholder:text-white/50 focus:border-white/60 focus:ring-2 focus:ring-white/20 [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={clearQuery}
+              aria-label="Keresés törlése"
+              className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X className="size-4" />
+            </button>
+          )}
+        </div>
 
-        <div className="mt-4 max-h-72 overflow-y-auto">{renderResults()}</div>
+        <div className="mt-4 -mr-2 max-h-72 overflow-y-auto pr-2 [scrollbar-color:rgba(255,255,255,0.3)_transparent] [scrollbar-width:thin]">
+          {renderResults()}
+        </div>
       </div>
     </dialog>
   )

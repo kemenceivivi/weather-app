@@ -1,6 +1,7 @@
 import { CloudRain } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { DailyForecast } from '../types'
+import { ChartCard } from './ChartCard'
 
 const FILL_GRADIENT_ID = 'max-temperature-fill'
 
@@ -10,7 +11,7 @@ type MaxTemperatureChartProps = {
 
 export function MaxTemperatureChart({ days }: MaxTemperatureChartProps) {
   return (
-    <figure className="flex h-52 flex-col rounded-3xl border border-white/60 bg-white/10 px-3 pt-3 pb-2 shadow-lg shadow-black/5 backdrop-blur-sm lg:h-80 lg:px-5 lg:pt-5">
+    <ChartCard className="px-3 pt-3 pb-2 lg:px-5 lg:pt-5">
       <figcaption className="text-xs">Napi maximum hőmérséklet</figcaption>
       <div className="min-h-0 flex-1">
         <ResponsiveContainer width="100%" height="100%">
@@ -64,6 +65,6 @@ export function MaxTemperatureChart({ days }: MaxTemperatureChartProps) {
           </AreaChart>
         </ResponsiveContainer>
       </div>
-    </figure>
+    </ChartCard>
   )
 }
