@@ -1,5 +1,8 @@
 export type DailyForecast = {
+  date: string
   day: string
+  shortDay: string
+  weatherCode: number
   precipitation: number
   min: number
   max: number

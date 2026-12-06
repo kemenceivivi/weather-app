@@ -1,6 +1,5 @@
 import { CloudRain } from 'lucide-react'
 import { CartesianGrid, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { DAY_ABBREVIATIONS } from '../constants'
 import type { DailyForecast } from '../types'
 
 type MaxTemperatureChartProps = {
@@ -16,11 +15,10 @@ export function MaxTemperatureChart({ days }: MaxTemperatureChartProps) {
           <LineChart data={days} margin={{ top: 24, right: 12, bottom: 0, left: 12 }}>
             <CartesianGrid vertical={false} stroke="rgba(255, 255, 255, 0.3)" />
             <XAxis
-              dataKey="day"
+              dataKey="shortDay"
               axisLine={false}
               tickLine={false}
               interval={0}
-              tickFormatter={(day: string) => DAY_ABBREVIATIONS[day] ?? day}
               tick={{ fill: '#fff', fontSize: 12 }}
             />
             <YAxis hide domain={['dataMin - 3', 'dataMax + 3']} />

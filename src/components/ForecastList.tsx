@@ -11,7 +11,7 @@ export function ForecastList({ days }: ForecastListProps) {
       <h2 className="text-xs">7 napos előrejelzés</h2>
       <ul className="mt-2">
         {days.map((day) => (
-          <ForecastRow key={day.day} {...day} />
+          <ForecastRow key={day.date} forecast={day} />
         ))}
       </ul>
     </section>

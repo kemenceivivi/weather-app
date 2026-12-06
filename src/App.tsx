@@ -6,6 +6,7 @@ import { MaxTemperatureChart } from './components/MaxTemperatureChart'
 import { APPLICANT_NAME } from './constants'
 import { useForecast } from './hooks/useForecast'
 import { useSelectedCity } from './hooks/useSelectedCity'
+import { getWeatherCondition } from './weatherConditions'
 
 function App() {
   const [city, setCity] = useSelectedCity()
@@ -54,7 +55,7 @@ function App() {
         <CurrentWeather
           city={city.name}
           temperature={forecast.current.temperature}
-          description="Tiszta idő"
+          description={getWeatherCondition(forecast.current.weatherCode).label}
           onCityClick={openSearch}
         />
         <div className="flex flex-col gap-4 lg:gap-12">
